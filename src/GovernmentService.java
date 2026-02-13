@@ -1,4 +1,4 @@
-public class GovernmentService {
+public abstract class GovernmentService {
 
     private int serviceId;
     private String serviceName;
@@ -7,11 +7,11 @@ public class GovernmentService {
     private boolean isActive;
     private double fee;
 
-    public GovernmentService (int serviceId, String serviceName, String description, String category, boolean isActive, double fee ){
+    public GovernmentService(int serviceId, String serviceName, String description, String category, boolean isActive, double fee) {
         this.serviceId = serviceId;
-        this.serviceName = serviceName ;
+        this.serviceName = serviceName;
         this.description = description;
-        this.category = category ;
+        this.category = category;
         this.isActive = isActive;
         this.fee = fee;
 
@@ -60,7 +60,15 @@ public class GovernmentService {
     public void setActive(boolean active) {
         isActive = active;
     }
-    public void setFee(double fee){
+
+    public void setFee(double fee) {
         this.fee = fee;
+    }
+
+    public abstract String getServiceType();
+
+    @Override
+    public String toString() {
+        return serviceName + " ; Fee: " + fee;
     }
 }

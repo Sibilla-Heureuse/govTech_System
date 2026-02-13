@@ -5,5 +5,11 @@ public class BirthCertificateService extends GovernmentService {
     }
 
 
+    @Override
+    public String getServiceType() {
+        return "Birth Certificate Service";
+    }
+
+
 
 }
